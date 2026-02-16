@@ -9,6 +9,12 @@ print_usage() {
   echo "  -e <excludes>  Exclude file types or directories (comma-separated)"
   echo "  -l <logfile>   Generate a log file with the specified name"
   echo "  -c <extension> Compress all the files together with a particular extension"
+  echo "  -H             Print 'Hello' and exit"
+}
+
+# Function to print hello message
+say_hello() {
+  echo "Hello"
 }
 folders_count=0;
 files_count=0;
@@ -77,7 +83,7 @@ compress_files() {
 }
 
 # Parsing command-line arguments
-while getopts "s:de:l:c:" opt; do
+while getopts "s:de:l:c:H" opt; do
   case $opt in
     s)
       style=$OPTARG
@@ -94,6 +100,9 @@ while getopts "s:de:l:c:" opt; do
     c)
       to_be_zipped=,,$OPTARG,,
       ;;
+    H)
+      hello_only=true
+      ;;
     # Handling errors in giving arguments to options
     :)
       echo "Error: Option -$OPTARG requires an argument."
@@ -109,6 +118,12 @@ while getopts "s:de:l:c:" opt; do
 done
 
 shift $((OPTIND - 1))
+
+# Short-circuit for hello-only mode
+if [ "$hello_only" = true ]; then
+  say_hello
+  exit 0
+fi
 
 # Checking source and destination directory arguments
 if [ $# -lt 2 ]; then
